@@ -78,3 +78,31 @@ opencode 每完成一个可验收的小步，在此追加一行：日期 / 做�
 - 2026-11-26：建立仓库骨架、任务书、版本基线 `0.1.0-alpha.0`；架构草案两份已入库。尚未开始实现。
 - 2026-11-26：opencode 完成阶段一第一小步 —— `zcbot_mp/ipc/envelope.py` 最小 IPC 信封
   （标准库、新字段可缺省、合法性校验）+ `tests/test_envelope.py`。验收：`19 passed`；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成插件 SDK 骨架 `zcbot_mp/sdk/`（Receipt 三态回执、Event/RedispatchKey/
+  RedispatchGuard 身份与去重、PluginManifest 声明、Context 注册与受限日志，不暴露宿主引用）
+  + `tests/test_sdk.py`。验收：`45 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成可靠 UDP 注入通道 `zcbot_mp/ipc/datagram.py`（seq + ACK 待确认表 +
+  重传 flush + 幂等 nonce 表，重传包不重复执行）+ `tests/test_datagram.py`（真 socket 回环）。
+  验收：全量 `50 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成最小 Core 事件分发闭环 `zcbot_mp/core/`（按 kind 串行 handler 链、Receipt 三态、
+  REDISPATCH 回灌与轮次/重复键/payload 无变化三重终止、异常 fail-closed + ERROR 摘要、Envelope 构造 Event）
+  + `tests/test_dispatcher.py`（含与 `DatagramChannel` 真 socket 的注入/ACK/重传幂等联合用例）。
+  验收：全量 `60 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成日志第一闸 `zcbot_mp/provider/`（`LogSampler` 滑动窗口分级采样：保护级
+  ERROR/WARN/AUDIT 恒放行且不占预算、普通级按 budget/actual 确定性放行、可注入单调时钟、
+  窗口重置与时钟回退保护、seen/accepted/dropped_sample 指标）+ `tests/test_sampler.py`
+  （含与 `Context.log` 联合用例）。验收：全量 `76 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成日志第二闸 `zcbot_mp/provider/spool.py`（有界队列 capacity 硬上限、
+  保护级满时 append-only JSONL spool、非保护级满时丢弃计数、写盘失败 spool_errors +
+  ERROR 摘要、spool 优先按序补发与游标去重）+ `tests/test_spool.py`（全部 tmp_path）。
+  验收：全量 `89 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成日志第三闸 `zcbot_mp/provider/batch.py` + `watermark.py`（按 batch_size/间隔攒批
+  整批一次写、flush 收尾、批次与最大批长指标；磁盘剩余分 normal/low/critical 三档，
+  low 预算缩放 0.5、critical 预算 0 且只放行保护级，非正容量按 critical 且不除零）
+  + `tests/test_batch.py`、`tests/test_watermark.py`（假时钟/假磁盘，含与采样器、有界队列联合用例）。
+  验收：全量 `116 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
+- 2026-12-12：完成黑匣子 Provider `zcbot_mp/provider/blackbox.py`（`Transition` 六类跃迁、
+  seq 从 1 单调递增、恒开销一条跃迁一次 sink、不进采样不受 budget 约束、独立 sink、
+  sink_errors 可见且记录保留、有界环形缓冲 dropped_overflow、records 只读快照）
+  + `tests/test_blackbox.py`（含与 `EventDispatcher`、`LogSampler` 的联合用例）。
+  验收：全量 `127 passed`；ruff 双门禁通过；版本仍 `0.1.0-alpha.0`。
