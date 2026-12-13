@@ -2,7 +2,7 @@
 
 import pytest
 
-from zcbot_mp.ipc.envelope import ALLOWED_TYPES, Envelope
+from zcbot_plus.ipc.envelope import ALLOWED_TYPES, Envelope
 
 
 def test_full_roundtrip():

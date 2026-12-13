@@ -2,10 +2,10 @@
 
 import pytest
 
-from zcbot_mp.core.dispatcher import EventDispatcher
-from zcbot_mp.provider import BlackBox, LogSampler, Transition
-from zcbot_mp.sdk.event import Event, RedispatchGuard
-from zcbot_mp.sdk.receipt import Receipt
+from zcbot_plus.core.dispatcher import EventDispatcher
+from zcbot_plus.provider import BlackBox, LogSampler, Transition
+from zcbot_plus.sdk.event import Event, RedispatchGuard
+from zcbot_plus.sdk.receipt import Receipt
 
 
 class FakeClock:

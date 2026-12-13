@@ -2,7 +2,7 @@
 
 import pytest
 
-from zcbot_mp.sdk import (
+from zcbot_plus.sdk import (
     Context,
     Event,
     PluginManifest,

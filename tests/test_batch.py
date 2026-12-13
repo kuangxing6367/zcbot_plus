@@ -2,7 +2,7 @@
 
 import pytest
 
-from zcbot_mp.provider import BatchWriter
+from zcbot_plus.provider import BatchWriter
 
 
 class FakeClock:

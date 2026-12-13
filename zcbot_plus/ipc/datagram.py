@@ -12,7 +12,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from zcbot_mp.ipc.envelope import Envelope
+from zcbot_plus.ipc.envelope import Envelope
 
 __all__ = ["DatagramChannel", "NonceTable", "ReceiptRecord"]
 

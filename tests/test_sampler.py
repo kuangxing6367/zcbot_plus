@@ -2,8 +2,8 @@
 
 import pytest
 
-from zcbot_mp.provider import LogSampler
-from zcbot_mp.sdk import Context, PluginManifest
+from zcbot_plus.provider import LogSampler
+from zcbot_plus.sdk import Context, PluginManifest
 
 
 class FakeClock:

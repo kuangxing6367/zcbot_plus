@@ -1,7 +1,7 @@
 """UDP 数据报通道验收：真 socket 回环、ACK 清零、重传幂等。"""
 
-from zcbot_mp.ipc.datagram import DatagramChannel, NonceTable, ReceiptRecord
-from zcbot_mp.ipc.envelope import Envelope
+from zcbot_plus.ipc.datagram import DatagramChannel, NonceTable, ReceiptRecord
+from zcbot_plus.ipc.envelope import Envelope
 
 
 def test_nonce_table_reserve_and_set():

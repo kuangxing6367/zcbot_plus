@@ -12,10 +12,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from zcbot_mp.ipc.envelope import Envelope
-from zcbot_mp.sdk.context import Context, Handler, Sink
-from zcbot_mp.sdk.event import Event, RedispatchGuard
-from zcbot_mp.sdk.receipt import Receipt
+from zcbot_plus.ipc.envelope import Envelope
+from zcbot_plus.sdk.context import Context, Handler, Sink
+from zcbot_plus.sdk.event import Event, RedispatchGuard
+from zcbot_plus.sdk.receipt import Receipt
 
 __all__ = ["DispatchOutcome", "EventDispatcher", "event_from_envelope"]
 

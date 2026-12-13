@@ -8,9 +8,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from zcbot_mp.sdk.event import Event
-from zcbot_mp.sdk.manifest import PluginManifest
-from zcbot_mp.sdk.receipt import Receipt
+from zcbot_plus.sdk.event import Event
+from zcbot_plus.sdk.manifest import PluginManifest
+from zcbot_plus.sdk.receipt import Receipt
 
 __all__ = ["Context"]
 

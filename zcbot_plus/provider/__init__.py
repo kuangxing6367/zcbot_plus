@@ -4,11 +4,11 @@
 以及只记关键跃迁的黑匣子；不涉及 socket 或网络。
 """
 
-from zcbot_mp.provider.batch import BatchWriter
-from zcbot_mp.provider.blackbox import BlackBox, Transition
-from zcbot_mp.provider.sampler import LogSampler
-from zcbot_mp.provider.spool import BoundedLogQueue
-from zcbot_mp.provider.watermark import DiskWatermark
+from zcbot_plus.provider.batch import BatchWriter
+from zcbot_plus.provider.blackbox import BlackBox, Transition
+from zcbot_plus.provider.sampler import LogSampler
+from zcbot_plus.provider.spool import BoundedLogQueue
+from zcbot_plus.provider.watermark import DiskWatermark
 
 __all__ = [
     "BatchWriter",

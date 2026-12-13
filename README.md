@@ -1,34 +1,62 @@
-# zcbot-multiprocessing（zcbot-mp）
+# zcbot_plus
 
-zcbot 的**多进程专版**仓库。品牌仍是 zcbot；单进程版全名 **Zero Creat Bot**（仓库 `kuangxing6367/zcbot`），保持原样、本仓库不改动它。
+zcbot 的多进程运行时。单进程版 zcbot 保持原样，本仓库独立演进。
 
-## 这个仓库做什么
+目标只有一句：把「一个插件能把整个进程拖垮」变成「一个 Worker 崩了只影响它承载的插件，Core 自动隔离或重启，协议接入与后台不中断」。
 
-把原本单进程的 zcbot 演进成 **1 个 Core + N 个 Worker** 的多进程运行时：
+## 现状
 
-- **Core**：持有真实数据库、协议接入端、Web/WebUI、全局路由表、Worker 监督器；不执行用户插件。
-- **Worker**：执行用户插件、维护本地 hook / 命令注册表，通过 IPC 代理访问 Core 的资源。
-- 目标：插件级故障隔离——某个 Worker 崩溃只影响它承载的插件，Core 自动隔离或重启，协议与 Web 不中断。
+阶段一骨架，alpha。已落地的是一套可独立验证的核心构件，全部有测试覆盖：
 
-## 设计文档
+- 插件 SDK：三态回执（继续 / 短路 / 重分发）、事件身份与去重、声明式清单、受约束的 `Context`；
+- 可靠 UDP 注入通道：seq + 待确认表 + 重传 + 幂等 nonce 表，重传包不重复执行事件；
+- 事件分发：按 kind 的串行 handler 链、三重终止条件、异常 fail-closed；
+- 日志背压三闸：分级采样、有界队列加 spool 兜底、攒批写加磁盘水位线；
+- 黑匣子：只记关键跃迁，恒定开销，不进采样。
 
-- [架构草案](docs/架构草案.md) — 完整设计：定位、进程模型、IPC 1:1 → 1:N、兼容边界、三阶段路径、排除项。
-- [架构速写](docs/架构速写.md) — 速写版，便于快速过一遍取舍。
+尚未落地：Core 进程与 Worker 进程的真实宿主、监督器自动拉起、协议适配器、数据库代理。这些属于阶段一后续。
 
-当前状态：**设计阶段**。代码尚未落地，仓库先用于收敛架构与评审。
+## 设计
 
-## 技术参考
+完整架构见 [docs/架构.md](docs/架构.md)。要点：
 
-原 zcbot 的 `dual_process`（core/host 双进程 + `multiprocessing.connection` JSON-RPC）只作为技术参考：借鉴它验证过的 IPC 边界，不继承它的代码与兼容负担。原仓库继续单进程维护。
+- Core 持有唯一数据库写连接、路由表、注册表与监督器，不加载任何插件代码；
+- Worker 执行插件，全部跨进程能力经 SDK 的 `Context`，看不到宿主引用；
+- 三条通道各管一段：平台接入走 WS/TCP，事件注入走可靠 UDP，日志与黑匣子走分级背压通道；
+- 取消与超时、重分发、幂等注入都在 Core 侧集中解决，插件侧只关心回执三态。
 
-## 明确不做
+## 目录
 
-- 跨机分布式集群 / Core 多实例（本仓库只做单机多进程）；
-- 安全沙箱（进程隔离不等于安全边界）；
-- 改动原 zcbot 仓库。
+```
+zcbot_plus/
+  ipc/        信封与可靠 UDP 通道
+  sdk/        插件 SDK：回执、事件、清单、Context
+  core/       事件分发器
+  provider/   日志采样、有界队列、攒批写、水位线、黑匣子
+tests/        全量测试
+docs/         架构文档
+```
 
-其余排除项见架构草案第 6 节。
+## 运行测试
+
+需要 Python 3.9 及以上，测试只依赖 pytest。
+
+```bash
+pip install pytest
+python -m pytest tests -q
+```
+
+代码检查：
+
+```bash
+ruff check --isolated --select F821 .
+ruff check --select UP009,I001,UP032,F541,PIE790,RET501,PLR1711,RUF022,FURB167,UP006,UP045,RUF100 .
+```
+
+## 版本
+
+当前 `0.1.0-alpha.0`。在明确宣布稳定之前只发 alpha 版本，不打正式版标签。
 
 ## 许可
 
-MIT，与 zcbot 一致。
+GNU General Public License v3.0，见 [LICENSE](LICENSE)。

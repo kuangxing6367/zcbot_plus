@@ -2,7 +2,7 @@
 
 import pytest
 
-from zcbot_mp.provider import BoundedLogQueue, DiskWatermark, LogSampler
+from zcbot_plus.provider import BoundedLogQueue, DiskWatermark, LogSampler
 
 
 class FakeClock:

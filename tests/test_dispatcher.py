@@ -2,13 +2,13 @@
 
 import pytest
 
-from zcbot_mp.core.dispatcher import EventDispatcher, event_from_envelope
-from zcbot_mp.ipc.datagram import DatagramChannel, ReceiptRecord
-from zcbot_mp.ipc.envelope import Envelope
-from zcbot_mp.sdk.context import Context
-from zcbot_mp.sdk.event import Event, RedispatchGuard
-from zcbot_mp.sdk.manifest import PluginManifest
-from zcbot_mp.sdk.receipt import Receipt
+from zcbot_plus.core.dispatcher import EventDispatcher, event_from_envelope
+from zcbot_plus.ipc.datagram import DatagramChannel, ReceiptRecord
+from zcbot_plus.ipc.envelope import Envelope
+from zcbot_plus.sdk.context import Context
+from zcbot_plus.sdk.event import Event, RedispatchGuard
+from zcbot_plus.sdk.manifest import PluginManifest
+from zcbot_plus.sdk.receipt import Receipt
 
 
 def make_event(payload=None):

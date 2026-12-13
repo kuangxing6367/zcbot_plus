@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from zcbot_mp.provider import BoundedLogQueue, LogSampler
-from zcbot_mp.sdk import Context, PluginManifest
+from zcbot_plus.provider import BoundedLogQueue, LogSampler
+from zcbot_plus.sdk import Context, PluginManifest
 
 
 def test_fifo_within_capacity(tmp_path):

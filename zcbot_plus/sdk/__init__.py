@@ -3,9 +3,9 @@
 本包不提供传输、鉴权、采样或落盘实现，那些属于 Provider（Core/Worker）。
 """
 
-from zcbot_mp.sdk.context import Context
-from zcbot_mp.sdk.event import Event, RedispatchGuard, RedispatchKey
-from zcbot_mp.sdk.manifest import PluginManifest
-from zcbot_mp.sdk.receipt import Receipt
+from zcbot_plus.sdk.context import Context
+from zcbot_plus.sdk.event import Event, RedispatchGuard, RedispatchKey
+from zcbot_plus.sdk.manifest import PluginManifest
+from zcbot_plus.sdk.receipt import Receipt
 
 __all__ = ["Context", "Event", "PluginManifest", "Receipt", "RedispatchGuard", "RedispatchKey"]
